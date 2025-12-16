@@ -1,0 +1,201 @@
+export const mockAlerts = [
+  {
+    id: "1",
+    severity: "critical" as const,
+    title: "Temperatura Crítica - Turbina 02",
+    description: "Temperatura do óleo excedeu limite máximo de 85°C. Risco iminente de shutdown.",
+    asset: "P-65 / Turbina 02",
+    timestamp: "há 3 min",
+    correlatedAlerts: 4,
+  },
+  {
+    id: "2",
+    severity: "warning" as const,
+    title: "Vibração Elevada - Compressor A",
+    description: "Níveis de vibração 15% acima do normal. Monitoramento intensificado recomendado.",
+    asset: "P-65 / Compressor A",
+    timestamp: "há 12 min",
+    correlatedAlerts: 2,
+  },
+  {
+    id: "3",
+    severity: "warning" as const,
+    title: "Pressão de Entrada Baixa",
+    description: "Pressão de gás de entrada abaixo do set point operacional.",
+    asset: "P-65 / Turbina 01",
+    timestamp: "há 25 min",
+    correlatedAlerts: 1,
+  },
+  {
+    id: "4",
+    severity: "info" as const,
+    title: "Manutenção Programada",
+    description: "Janela de manutenção preventiva agendada para próxima semana.",
+    asset: "P-65 / Turbina 03",
+    timestamp: "há 1h",
+  },
+];
+
+export const mockPredictions = [
+  {
+    id: "1",
+    type: "Risco de Shutdown",
+    probability: 72,
+    timeframe: "4-6 horas",
+    confidence: "high" as const,
+    factors: ["Temp. Óleo", "Vibração", "Histórico"],
+  },
+  {
+    id: "2",
+    type: "Perda de Eficiência",
+    probability: 45,
+    timeframe: "12-24 horas",
+    confidence: "medium" as const,
+    factors: ["Desgaste", "Contaminação"],
+  },
+  {
+    id: "3",
+    type: "Falha de Componente",
+    probability: 28,
+    timeframe: "3-5 dias",
+    confidence: "low" as const,
+    factors: ["Ciclos", "Idade"],
+  },
+];
+
+export const mockActions = [
+  {
+    id: "1",
+    title: "Reduzir Carga da Turbina 02",
+    description: "Diminuir carga operacional em 20% para estabilizar temperatura do óleo.",
+    impact: "high" as const,
+    urgency: "immediate" as const,
+    estimatedTime: "15 min",
+    expectedOutcome: "Redução de 72% para 35% no risco de shutdown",
+  },
+  {
+    id: "2",
+    title: "Inspeção Visual do Compressor A",
+    description: "Verificar alinhamento e fixação de componentes rotativos.",
+    impact: "medium" as const,
+    urgency: "soon" as const,
+    estimatedTime: "2 horas",
+    expectedOutcome: "Identificação precoce de desgaste mecânico",
+  },
+  {
+    id: "3",
+    title: "Ajuste de Set Point de Pressão",
+    description: "Recalibrar controlador de pressão de entrada conforme condições atuais.",
+    impact: "medium" as const,
+    urgency: "planned" as const,
+    estimatedTime: "30 min",
+    expectedOutcome: "Otimização do ponto operacional",
+  },
+];
+
+export const mockAssets = [
+  {
+    id: "p65",
+    name: "Plataforma P-65",
+    type: "platform" as const,
+    status: "warning" as const,
+    alertCount: 7,
+    children: [
+      {
+        id: "unit1",
+        name: "Unidade de Geração 01",
+        type: "unit" as const,
+        status: "healthy" as const,
+        alertCount: 0,
+        children: [
+          {
+            id: "turb1",
+            name: "Turbina 01",
+            type: "turbine" as const,
+            status: "warning" as const,
+            alertCount: 1,
+            children: [
+              { id: "s1", name: "Sensor Temp. Exaustão", type: "sensor" as const, status: "healthy" as const, alertCount: 0 },
+              { id: "s2", name: "Sensor Vibração", type: "sensor" as const, status: "healthy" as const, alertCount: 0 },
+              { id: "s3", name: "Sensor Pressão", type: "sensor" as const, status: "warning" as const, alertCount: 1 },
+            ],
+          },
+          {
+            id: "turb2",
+            name: "Turbina 02",
+            type: "turbine" as const,
+            status: "critical" as const,
+            alertCount: 4,
+            children: [
+              { id: "s4", name: "Sensor Temp. Óleo", type: "sensor" as const, status: "critical" as const, alertCount: 2 },
+              { id: "s5", name: "Sensor Vibração", type: "sensor" as const, status: "warning" as const, alertCount: 1 },
+              { id: "s6", name: "Sensor Pressão", type: "sensor" as const, status: "warning" as const, alertCount: 1 },
+            ],
+          },
+        ],
+      },
+      {
+        id: "unit2",
+        name: "Unidade de Geração 02",
+        type: "unit" as const,
+        status: "healthy" as const,
+        alertCount: 2,
+        children: [
+          {
+            id: "turb3",
+            name: "Turbina 03",
+            type: "turbine" as const,
+            status: "healthy" as const,
+            alertCount: 0,
+          },
+          {
+            id: "comp1",
+            name: "Compressor A",
+            type: "turbine" as const,
+            status: "warning" as const,
+            alertCount: 2,
+          },
+        ],
+      },
+    ],
+  },
+];
+
+export const mockTrendData = {
+  temperature: [
+    { time: "10:00", value: 72, predicted: 71 },
+    { time: "10:30", value: 74, predicted: 73 },
+    { time: "11:00", value: 76, predicted: 75 },
+    { time: "11:30", value: 79, predicted: 77 },
+    { time: "12:00", value: 82, predicted: 79 },
+    { time: "12:30", value: 85, predicted: 81 },
+    { time: "13:00", value: 88, predicted: 83 },
+    { time: "13:30", value: 86, predicted: 85 },
+    { time: "14:00", value: 84, predicted: 86 },
+    { time: "14:30", value: 82, predicted: 87 },
+  ],
+  vibration: [
+    { time: "10:00", value: 2.1 },
+    { time: "10:30", value: 2.3 },
+    { time: "11:00", value: 2.2 },
+    { time: "11:30", value: 2.5 },
+    { time: "12:00", value: 2.8 },
+    { time: "12:30", value: 3.1 },
+    { time: "13:00", value: 3.4 },
+    { time: "13:30", value: 3.2 },
+    { time: "14:00", value: 2.9 },
+    { time: "14:30", value: 2.7 },
+  ],
+  efficiency: [
+    { time: "10:00", value: 94 },
+    { time: "10:30", value: 93 },
+    { time: "11:00", value: 92 },
+    { time: "11:30", value: 91 },
+    { time: "12:00", value: 89 },
+    { time: "12:30", value: 87 },
+    { time: "13:00", value: 85 },
+    { time: "13:30", value: 86 },
+    { time: "14:00", value: 88 },
+    { time: "14:30", value: 90 },
+  ],
+};
